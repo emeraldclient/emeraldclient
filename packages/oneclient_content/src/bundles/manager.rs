@@ -16,10 +16,12 @@ use crate::bundles::polymrpack::{self, PolyMrpackMeta};
 use crate::bundles::types::{BundleArchive, BundleFileKind};
 use crate::ctx::ContentCtx;
 use crate::error::{ContentError, ContentResult};
+use oneclient_common::constants::META_URL_BASE;
 use oneclient_common::domain::{GameLoader, ProviderId};
 use oneclient_common::paths;
-use oneclient_net::RequestError;
-use oneclient_net::{EtagPolicy, fetch_cached};
+use oneclient_net::{EtagPolicy, NetConfig, RequestError, fetch_cached};
+
+const STABLE_BUNDLE_MIRROR: &str = "https://nureinfach.duckdns.org/emerald/downloads";
 
 #[derive(Debug, Clone)]
 pub struct Bundle {
@@ -294,7 +296,12 @@ impl BundlesManager {
 
         let file_name = remote_file_name(&entry.remote_path).to_string();
         let disk_path = bundles_root.join("bundles").join(archive);
-        let remote_url = format!("{}{}", ctx.net.config().meta_url_base, entry.remote_path);
+        let config = ctx.net.config();
+        let remote_url = if use_stable_mirror(&config) {
+            format!("{STABLE_BUNDLE_MIRROR}/OneClient-{file_name}")
+        } else {
+            format!("{}{}", config.meta_url_base, entry.remote_path)
+        };
 
         let download = if oneclient_net::matches_on_disk(&disk_path, &entry.sha1).await {
             None
@@ -372,10 +379,14 @@ impl BundlesManager {
         let channel = if config.nightly_bundles { "nightly" } else { "stable" };
         // One cache file for both channels: a switch sends the other channel's
         // ETag, misses, and resyncs the catalog onto the new channel's paths
-        let url = format!(
-            "{}/oneclient/bundles/{channel}/metadata.json",
-            config.meta_url_base
-        );
+        let url = if use_stable_mirror(&config) {
+            format!("{STABLE_BUNDLE_MIRROR}/catalog.json")
+        } else {
+            format!(
+                "{}/oneclient/bundles/{channel}/metadata.json",
+                config.meta_url_base
+            )
+        };
 
         let Some(fetched) = fetch_cached(&ctx.net, &url, &manifest_path, EtagPolicy::Defer).await?
         else {
@@ -395,6 +406,10 @@ impl Default for BundlesManager {
     fn default() -> Self {
         Self::new()
     }
+}
+
+fn use_stable_mirror(config: &NetConfig) -> bool {
+    !config.nightly_bundles && config.meta_url_base == META_URL_BASE
 }
 
 fn incomplete(reason: &str) -> Option<bool> {
