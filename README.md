@@ -1,3 +1,13 @@
+# Emerald Client
+
+Emerald Client is a Minecraft launcher based on Polyfrost OneLauncher. The stable catalog is delivered from the Emerald download server and keeps the version-specific OneClient starter bundles, including OneConfig.
+
+- [Homepage and downloads](https://nureinfach.duckdns.org/emerald/)
+- [Release 1.0.0](https://github.com/emeraldclient/emeraldclient/releases/tag/v1.0.0)
+- [Emerald Client on GitHub](https://github.com/emeraldclient)
+
+The original project documentation follows.
+
 <div align="center">
 
 <img src=".github/media/RepoBanner.png" alt="Repository Banner" />
