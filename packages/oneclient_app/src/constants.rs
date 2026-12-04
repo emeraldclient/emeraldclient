@@ -1,4 +1,4 @@
-pub const WINDOW_APP_ID: &str = "oneclient_app";
+pub const WINDOW_APP_ID: &str = "emeraldclient";
 pub const WINDOW_TITLE: &str = "Emerald Client";
 
 pub const UPDATER_PUBKEY: Option<&str> = option_env!("EMERALD_UPDATER_PUBKEY");
