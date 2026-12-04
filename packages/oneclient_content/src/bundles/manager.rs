@@ -298,7 +298,7 @@ impl BundlesManager {
         let disk_path = bundles_root.join("bundles").join(archive);
         let config = ctx.net.config();
         let remote_url = if use_stable_mirror(&config) {
-            format!("{STABLE_BUNDLE_MIRROR}/OneClient-{file_name}")
+            format!("{STABLE_BUNDLE_MIRROR}/{file_name}")
         } else {
             format!("{}{}", config.meta_url_base, entry.remote_path)
         };
