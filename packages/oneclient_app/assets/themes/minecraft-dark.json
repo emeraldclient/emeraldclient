@@ -1,5 +1,5 @@
 {
-  "name": "Minecraft Dark",
+  "name": "Emerald Pixel Dark",
   "radius_scale": 0,
   "font": "Minecraft",
   "mono_font": "Minecraft",
@@ -7,13 +7,13 @@
   "pixel_icons": true,
   "colors": {
     "light": false,
-    "page": "#11171C",
-    "page_elevated": "#171F24",
-    "card": "#1A2229",
-    "component": "#1E262B",
+    "page": "#08130E",
+    "page_elevated": "#0C1C14",
+    "card": "#11271C",
+    "component": "#11271C",
     "border": "#FFFFFF1A",
-    "text": "#D5DBFF",
-    "text_secondary": "#757883",
-    "accent": "#2B4BFF"
+    "text": "#E4FAED",
+    "text_secondary": "#A1C7B0",
+    "accent": "#53F49A"
   }
 }

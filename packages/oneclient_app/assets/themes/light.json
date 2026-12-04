@@ -1,14 +1,14 @@
 {
-  "name": "PolyGlass Light",
+  "name": "Emerald Light",
   "colors": {
     "light": true,
-    "page": "#D0D7F3",
-    "page_elevated": "#D9E0F7",
-    "card": "#E3EAFB",
-    "component": "#EBF2FF",
+    "page": "#ECF8F0",
+    "page_elevated": "#E3F3E9",
+    "card": "#D8EDE0",
+    "component": "#D8EDE0",
     "border": "#A3A3A34D",
-    "text": "#000000",
-    "text_secondary": "#4E5661",
-    "accent": "#2B4BFF"
+    "text": "#09271A",
+    "text_secondary": "#38644C",
+    "accent": "#08784B"
   }
 }

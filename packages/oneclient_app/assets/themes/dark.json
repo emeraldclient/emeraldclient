@@ -1,14 +1,14 @@
 {
-  "name": "PolyGlass Dark",
+  "name": "Emerald Dark",
   "colors": {
     "light": false,
-    "page": "#11171C",
-    "page_elevated": "#151C22",
-    "card": "#1A2229",
-    "component": "#1A2229",
+    "page": "#08130E",
+    "page_elevated": "#0C1C14",
+    "card": "#11271C",
+    "component": "#11271C",
     "border": "#FFFFFF1A",
-    "text": "#D5DBFF",
-    "text_secondary": "#757883",
-    "accent": "#2B4BFF"
+    "text": "#E4FAED",
+    "text_secondary": "#A1C7B0",
+    "accent": "#53F49A"
   }
 }
