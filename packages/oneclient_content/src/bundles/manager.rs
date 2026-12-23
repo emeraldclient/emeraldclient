@@ -21,7 +21,7 @@ use oneclient_common::domain::{GameLoader, ProviderId};
 use oneclient_common::paths;
 use oneclient_net::{EtagPolicy, NetConfig, RequestError, fetch_cached};
 
-const STABLE_BUNDLE_MIRROR: &str = "https://nureinfach.duckdns.org/emerald/downloads";
+const STABLE_BUNDLE_MIRROR: &str = "https://nureinfach.net/emerald/downloads";
 
 #[derive(Debug, Clone)]
 pub struct Bundle {

@@ -4,7 +4,7 @@ use oneclient_net::RequestClient;
 use oneclient_net::{EtagPolicy, fetch_cached};
 
 const CHANGELOG_URL: &str =
-    "https://nureinfach.duckdns.org/emerald/downloads/changelog.json";
+    "https://nureinfach.net/emerald/downloads/changelog.json";
 
 #[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
 pub struct ChangelogEntry {

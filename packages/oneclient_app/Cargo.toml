@@ -103,7 +103,7 @@ identifier = "org.nureinfach.emeraldclient"
 category = "Game"
 publisher = "Emerald Client"
 copyright = "© 2026 Polyfrost Inc."
-homepage = "https://nureinfach.duckdns.org/emerald/"
+homepage = "https://nureinfach.net/emerald/"
 long-description = "Next-generation open source Minecraft launcher"
 formats = ["nsis", "app", "dmg", "deb", "appimage"]
 binaries = [{ path = "oneclient_app", main = true }]
